@@ -11,9 +11,9 @@ import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 
 /*
-Provide User Friendly Error Response in case validation fails
-- Create a Custom Exception Handlers class and use @ControllerAdvice Annotation
-- To handle Validation Errors create @ExceptionHandler method for MethodArgumentNotValidException class
+Ability to throw User Friendly Errors in case Employee Id is not found in Employee Payroll App
+- Define a Custom Exception and throw it when the Id is passed as parameter
+- Handle such Exceptions in @ExceptionHandler method for EmployeePayrollException class
 */
 @Slf4j
 @ControllerAdvice      // Spring calls this class when a REST call throws an exception
@@ -30,5 +30,12 @@ public class EmployeePayrollExceptionHandler {
                 .toList();
         log.warn("Invalid data: {}", errors);
         return new ResponseEntity<>(new ResponseDTO(MESSAGE, errors), HttpStatus.BAD_REQUEST);
+    }
+
+    // Employee id not found
+    @ExceptionHandler(EmployeePayrollException.class)
+    public ResponseEntity<ResponseDTO> handleNotFound(EmployeePayrollException exception) {
+        log.warn(exception.getMessage());
+        return new ResponseEntity<>(new ResponseDTO(MESSAGE, exception.getMessage()), HttpStatus.NOT_FOUND);
     }
 }
