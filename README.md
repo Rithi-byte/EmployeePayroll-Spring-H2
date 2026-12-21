@@ -1,13 +1,16 @@
 # EmployeePayroll-Spring-H2
 
-Employee Payroll App using Java 21, Spring Boot, Spring Data JPA and an H2 database,
-built in layers: controller, service, repository, DTO and model.
+Employee Payroll App using Java 21 and Spring Boot, built in layers:
+controller, service, DTO and model. Data is stored in a list for now.
 
 ## Branches
 - main: README only
 - develop: all completed use cases
-- feature/uc1-project-setup: Spring project with all dependencies and H2 settings
-- feature/uc2-rest-controller: REST calls for get, create, update and delete
+- feature/uc1-project-setup: Section 1 UC1, Spring project setup with H2
+- feature/uc2-rest-controller: Section 1 UC2, REST controller for the HTTP methods
+- feature/s2-uc1-dto-model: Section 2 UC1, DTO and Model
+- feature/s2-uc2-service-layer: Section 2 UC2, Services Layer with @Autowired
+- feature/s2-uc3-local-list: Section 2 UC3, store data in a list
 
 ## REST calls
 - GET /employeepayrollservice/
