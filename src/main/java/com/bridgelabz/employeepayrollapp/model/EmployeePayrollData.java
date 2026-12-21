@@ -1,8 +1,12 @@
 package com.bridgelabz.employeepayrollapp.model;
 
 import com.bridgelabz.employeepayrollapp.dto.EmployeePayrollDTO;
+import lombok.Getter;
+import lombok.ToString;
 
 // Model: the data the app keeps, with an id
+@Getter       // Lombok makes the getters
+@ToString     // Lombok makes toString, used in the logs
 public class EmployeePayrollData {
     private long id;
     private String name;
@@ -17,17 +21,5 @@ public class EmployeePayrollData {
     public void updateData(EmployeePayrollDTO dto) {
         this.name = dto.getName();
         this.salary = dto.getSalary();
-    }
-
-    public long getId() {
-        return id;
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public long getSalary() {
-        return salary;
     }
 }

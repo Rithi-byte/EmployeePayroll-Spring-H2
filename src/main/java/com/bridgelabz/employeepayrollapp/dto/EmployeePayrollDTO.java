@@ -3,8 +3,17 @@ package com.bridgelabz.employeepayrollapp.dto;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 
-// DTO: the data the client sends in POST and PUT calls
+/*
+Use Lombok Library to auto generate getters and setters for the DTO
+- Add Lombok Dependency to POM File
+*/
+@Data                   // Lombok makes getters, setters, toString, equals and hashCode
+@NoArgsConstructor      // needed to convert JSON into this object
+@AllArgsConstructor
 public class EmployeePayrollDTO {
 
     @NotBlank(message = "Name is required")
@@ -13,29 +22,4 @@ public class EmployeePayrollDTO {
     @NotNull(message = "Salary is required")
     @Positive(message = "Salary must be more than 0")
     private Long salary;
-
-    // Needed to convert JSON into this object
-    public EmployeePayrollDTO() {
-    }
-
-    public EmployeePayrollDTO(String name, Long salary) {
-        this.name = name;
-        this.salary = salary;
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    public Long getSalary() {
-        return salary;
-    }
-
-    public void setSalary(Long salary) {
-        this.salary = salary;
-    }
 }
