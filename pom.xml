@@ -19,6 +19,11 @@
     </properties>
 
     <dependencies>
+        <!-- Spring Boot core: profiles and logging -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter</artifactId>
+        </dependency>
         <!-- Spring Web: building RESTful web services -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
