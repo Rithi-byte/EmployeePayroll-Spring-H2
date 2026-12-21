@@ -1,7 +1,7 @@
 package com.bridgelabz.employeepayrollapp.service;
 
 import com.bridgelabz.employeepayrollapp.dto.EmployeePayrollDTO;
-import com.bridgelabz.employeepayrollapp.exception.EmployeeNotFoundException;
+import com.bridgelabz.employeepayrollapp.exception.EmployeePayrollException;
 import com.bridgelabz.employeepayrollapp.model.EmployeePayrollData;
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
@@ -10,9 +10,9 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 /*
-Use Lombok Library for Logging
-- Using Annotation @Slf4j at Class Level, Logging is activated
-- Logging Levels, Files and Patterns are handled in application.properties
+Ability to throw User Friendly Errors in case Employee Id is not found in Employee Payroll App
+- Define a Custom Exception and throw it when the Id is passed as parameter
+- Handle such Exceptions in @ExceptionHandler method for EmployeePayrollException class
 */
 @Slf4j        // Lombok adds: private static final Logger log
 @Service      // Spring creates one object of this class and injects it where needed
@@ -34,7 +34,7 @@ public class EmployeePayrollService implements IEmployeePayrollService {
         return dataList.stream()
                 .filter(data -> data.getId() == id)
                 .findFirst()
-                .orElseThrow(() -> new EmployeeNotFoundException(id));
+                .orElseThrow(() -> new EmployeePayrollException("Employee with id " + id + " not found"));
     }
 
     @Override
